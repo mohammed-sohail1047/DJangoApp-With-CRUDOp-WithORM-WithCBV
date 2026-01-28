@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+
+{%load static %}
+
+{% block title %}Create Employee - BMW{% endblock %}
+
+{% block content %}
+<!-- ✅ Messages Block -->
+{% if messages %} 
+  {% for message in messages %}
+    <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">{{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" ></button>
+    </div>
+  {% endfor %}
+{% endif %}
+ 
+<div class="row" style="background-color: aqua ;text-align: center; padding:10px; margin-top:20px; margin-bottom: 20px; border-radius:10px; box-shadow: 5px 10px 18px #888888;">
+    <div class="col-sm-12" style="color: black; ">
+        <h1><b><u>Add a New Employee</u></b></h1>
+    </div>
+</div>
+<div>
+    <form method="POST">
+        {% csrf_token %}
+
+        <div class="mb-3">
+            <label for="EmpID" class="form-label">Employee ID:</label>
+            <input type="text" class="form-control" id="EmpID" name="EmpID" value="{{data.EmpID}}" placeholder="Employee ID" >
+            <span style="color: red;">{% if errors.EmpID %}{{ errors.EmpID }}{% endif %}</span>
+        </div>
+
+        <div class="mb-3">
+            <label for="Ename" class="form-label">Employee Name:</label>
+            <input type="text" class="form-control" id="Ename" name="Ename" value="{{data.Ename}}" placeholder="Employee Name" >
+            <span style="color: red;">{% if errors.Ename %}{{ errors.Ename }}{% endif %}</span>
+        </div>
+        <div class="mb-3">
+            <label for="Password" class="form-label">Password:</label>
+            <input type="password" class="form-control" id="Password" name="Password" value="{{data.Password}}" placeholder="Create a new password" >
+            <span style="color: red;">{% if errors.Password %}{{ errors.Password }}{% endif %}</span>   
+        </div>
+        <!-- <div class="mb-3">
+            <label for="RePassword" class="form-label">Re-Password:</label>
+            <input type="password" class="form-control" id="RePassword" name="RePassword" value="{{data.RePassword}}" placeholder="Re-enter your password" >
+            <span style="color: red;">{% if errors.RePassword %}{{ errors.RePassword }}{% endif %}</span>
+        </div> -->
+        <div class="mb-3">
+            <label for="Gender" class="form-label">Gender:</label>
+            <select name="Gender" id="Gender" class="form-control">
+                <option value="0"><b>-Select Gender-</b></option>
+                <option value="Male" {% if data.Gender == "Male" %}selected{% endif %}>Male</option>
+                <option value="Female" {% if data.Gender == "Female" %}selected{% endif %}>Female</option>
+                <option value="Others" {% if data.Gender == "Others" %}selected{% endif %}>Others</option>
+            </select>
+            <span style="color: red;">{% if errors.Gender %}{{ errors.Gender }}{% endif %}</span>
+        </div>
+        <div class="mb-3">
+            <label for="DOB" class="form-label">Date of Birth:</label>
+            <input type="date" class="form-control" id="DOB" name="DOB" value="{{data.DOB}}">
+            <span style="color: red;">{% if errors.DOB %}{{ errors.DOB }}{% endif %}</span>
+        </div>
+        <div class="mb-3">
+            <label for="Phone" class="form-label">Phone:</label>
+            <input type="text" class="form-control" id="Phone" name="Phone" value="{{data.Phone}}" >
+            <span style="color: red;">{% if errors.Phone %}{{ errors.Phone }}{% endif %}</span>
+        </div>
+        <div class="mb-3">
+            <label for="Email" class="form-label">Email:</label>
+            <input type="email" class="form-control" id="Email" name="Email" value="{{data.Email}}" >
+            <span style="color: red;">{% if errors.Email %}{{ errors.Email }}{% endif %}</span>
+        </div>
+        <div class="mb-3">
+            <label for="Salary" class="form-label">Salary:</label>
+            <input type="number" class="form-control" id="Salary" name="Salary" value="{{data.Salary}}" >
+            <span style="color: red;">{% if errors.Salary %}{{ errors.Salary }}{% endif %}</span>
+        </div>
+        <div class="mb-3">
+            <label for="Address" class="form-label">Address:</label>
+            <input type="text" class="form-control" id="Address" name="Address" value="{{data.Address}}" >
+            <span style="color: red;">{% if errors.Address %}{{ errors.Address }}{% endif %}</span>
+        </div>
+        <div class="mb-3">
+            <label for="Department" class="form-label">Department:</label>
+            <select name="Department" id="DeptNo" class="form-control" value="{{data.Department}}">
+                <option value="0"><b>-Select Department-</b></option>
+                {% for dept in deptList %}
+                <option value="{{ dept.DeptNo }}" {% if data.Department == dept.DeptNo %}selected{% endif %}>{{ dept.Dname }}</option>
+                {% endfor %}
+            </select>
+            {% if errors.general%}
+            <div class="alert alert-danger">{{ errors.general}}</div>
+            {% endif %}
+            <!-- <span style="color: red;">{% if errors.Department %}{{ errors.Department }}{% endif %}</span> -->
+        </div>
+        <div class="row">
+            <div class="col-sm-12" style="text-align: center;">
+                <button type="submit" name="action" value="Register" class="btn btn-primary">Add Employee</button>
+                <button type="submit" name="action" value="Cancel" class="btn btn-danger">Cancel</button>
+            </div>
+        </div>
+    </form>
+</div>
+{% endblock %}

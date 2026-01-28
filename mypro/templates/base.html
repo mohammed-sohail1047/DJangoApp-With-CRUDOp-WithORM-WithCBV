@@ -1,0 +1,55 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}BMW- Offical{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/bootstrap.css' %}">
+    <link rel="icon" href="{% static 'images/bmwImg.png' %}" type="image/x-icon">
+</head>
+
+<body>
+    <!-- Header Starts-->
+    <header style="background-color: lightslategray;">
+        <div class="row">
+            <div class="col-sm-1">
+                <a href="#"><img src="{% static 'images/bmwImg.png' %}" alt="Logo" width="100px" height="100px"></a>
+            </div>
+            <div class="col-sm-11">
+                <h1 style="margin-left: 100px; margin-top: 20px;">BMW- KUN Exclusive</h1>
+            </div>
+        </div>
+    </header>
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+        <div class="container-fluid">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'home' %}">Home</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'create' %}">Add a New Employee</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+    </header>
+</body>
+<!--Header ends-->
+<main>
+    <!--Body content goes here -->
+    {% block content %}
+    <!-- Content will be injected here -->
+    {% endblock %}
+    <!-- Body content ends -->
+</main>
+<!-- Footer Starts -->
+<footer style="background-color: lightslategray; text-align: center; padding:10px; margin-top:20px; margin-bottom: 20px;">
+    <h5>&copy; 2026 BMW- KUN Exclusive</h5>
+</footer>
+<!-- Footer ends -->
+</body>
+
+</html>

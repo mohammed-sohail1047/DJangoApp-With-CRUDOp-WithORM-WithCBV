@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+
+{%load static %}
+
+{% block title %}Home- BMW{% endblock %}
+
+{% block content %}
+
+ 
+<div class="row" style="background-color: aqua; color:black; text-align: center; padding:10px; margin-top:20px; margin-bottom: 20px; border-radius:10px; box-shadow: 5px 10px 18px #888888;">
+    <div class="col-sm-12">
+        <h1><b><u>Employees Details:</u></b></h1>
+    </div>
+</div>
+<div class="row">
+    <div class="col-sm-12">
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>EmpID</th>
+                    <th>Ename</th>
+                    <th>Password</th>
+                    <th>Gender</th>
+                    <th>DOB</th>
+                    <th>Phone</th>
+                    <th>Email</th>
+                    <th>Salary</th>
+                    <th>Address</th>
+                    <th>DeptNo.</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for emp in empList %}
+                <tr>
+                    <td>{{ emp.EmpID }}</td>
+                    <td>{{ emp.Ename }}</td>
+                    <td>{{ emp.Password }}</td>
+                    <td>{{ emp.Gender }}</td>
+                    <td>{{ emp.DOB }}</td>
+                    <td>{{ emp.Phone }}</td>
+                    <td>{{ emp.Email }}</td>
+                    <td>{{ emp.Salary }}</td>
+                    <td>{{ emp.Address }}</td>
+                    <td>{{ emp.DeptNo.Dname}}</td>
+                    <td>
+                        <a href="/edit/{{emp.EmpID}}" class="btn btn-success">Edit</a> | 
+                        <a href="/delete/{{emp.EmpID}}" class="btn btn-danger">Delete</a>
+                    </td>
+
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+
+{%load static %}
+
+{% block title %}Edit Employee - BMW{% endblock %}
+
+{% block content %}
+<!-- ✅ Messages Block -->
+{% if messages %} 
+  {% for message in messages %}
+    <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">{{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" ></button>
+    </div>
+  {% endfor %}
+{% endif %}
+ 
+ 
+<div class="row" style="background-color:antiquewhite ;text-align: center; padding:10px; margin-top:20px; margin-bottom: 20px; border-radius:10px; box-shadow: 5px 10px 18px #888888;">
+    <div class="col-sm-12" style="color: brown; ">
+        <h1><b><u>Edit Employee Details:</u></b></h1>
+    </div>
+</div>
+<div>
+    <form method="POST">
+        {% csrf_token %}
+
+        <div class="mb-3">
+            <label for="EmpID" class="form-label">Employee ID:</label>
+            <input type="text" class="form-control" readonly="readonly" id="EmpID" name="EmpID" value="{{emp.EmpID}}" placeholder="Enter Employee ID" >
+        </div>
+
+        <div class="mb-3">
+            <label for="Ename" class="form-label">Employee Name:</label>
+            <input type="text" class="form-control" id="Ename" name="Ename" value="{{emp.Ename}}" placeholder="Employee Name" >
+        </div>
+        <div class="mb-3">
+            <label for="Password" class="form-label">Password:</label>
+            <input type="password" class="form-control" id="Password" name="Password" value="{{emp.Password}}" placeholder="Create a new password" >
+        </div>
+        <!-- <div class="mb-3">
+            <label for="RePassword" class="form-label">Re-Password:</label>
+            <input type="password" class="form-control" id="RePassword" name="RePassword" value="{{emp.RePassword}}" placeholder="Re-enter your password" >
+        </div> -->
+        <div class="mb-3">
+            <label for="Gender" class="form-label">Gender:</label>
+            <select name="Gender" id="Gender"  class="form-control">
+                <option value="0"><b>-Select Gender-</b></option>
+                <option value="Male" {% if emp.Gender == "Male" %}selected{% endif %}>Male</option>
+                <option value="Female" {% if emp.Gender == "Female" %}selected{% endif %}>Female</option>
+                <option value="Others" {% if emp.Gender == "Others" %}selected{% endif %}>Others</option>
+            </select>
+        </div>
+        <div class="mb-3">
+            <label for="DOB" class="form-label">Date of Birth:</label>
+            <input type="date" class="form-control" id="DOB" name="DOB" value="{{emp.DOB | date:'Y-m-d' }}">
+        </div>
+        <div class="mb-3">
+            <label for="Phone" class="form-label">Phone:</label>
+            <input type="text" class="form-control" id="Phone" name="Phone" value="{{emp.Phone}}">
+        </div>
+        <div class="mb-3">
+            <label for="Email" class="form-label">Email:</label>
+            <input type="email" class="form-control" id="Email" name="Email" value="{{emp.Email}}">
+        </div>
+        <div class="mb-3">
+            <label for="Salary" class="form-label">Salary:</label>
+            <input type="number" class="form-control" id="Salary" name="Salary" value="{{emp.Salary}}">
+        </div>
+        <div class="mb-3">
+            <label for="Address" class="form-label">Address:</label>
+            <input type="text" class="form-control" id="Address" name="Address" value="{{emp.Address}}">
+        </div>
+        <div class="mb-3">
+            <label for="Department" class="form-label">Department:</label>
+            <select name="Department" id="DeptNo" class="form-control">
+                <option value="0"><b>-Select Department-</b></option>
+                {% for dept in deptList %}
+                <option value="{{ dept.DeptNo }}" {% if emp.DeptNo.DeptNo == dept.DeptNo %}selected{% endif %}>{{ dept.Dname}}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="row">
+            <div class="col-sm-12" style="text-align: center;">
+                <button type="submit" name="action" value="Update" class="btn btn-primary">Update</button>
+                <button type="submit" name="action" value="Cancel" class="btn btn-danger">Cancel</button>
+            </div>
+        </div>
+    </form>
+</div>
+{% endblock %}
